@@ -1,6 +1,6 @@
 # 「Diary」2026
 
-> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 49 | 生成于 2026-12-01 13:51
+> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 49 | 生成于 2026-12-01 15:22
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
@@ -52,6 +52,6 @@
 | [第46周（2026.11.09-2026.11.15）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F46_%E7%AC%AC46%E5%91%A8%EF%BC%882026.11.09-2026.11.15%EF%BC%89.md) | 1872 | 0 | 2026-11-30 10:07 |
 | [第47周（2026.11.16-2026.11.22）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F47_%E7%AC%AC47%E5%91%A8%EF%BC%882026.11.16-2026.11.22%EF%BC%89.md) | 1487 | 0 | 2026-11-30 10:27 |
 | [第48周（2026.11.23-2026.11.29）超级海狸月](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F48_%E7%AC%AC48%E5%91%A8%EF%BC%882026.11.23-2026.11.29%EF%BC%89%E8%B6%85%E7%BA%A7%E6%B5%B7%E7%8B%B8%E6%9C%88.md) | 2331 | 0 | 2026-11-30 23:27 |
-| [第49周（2026.11.30-2026.12.06）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F49_%E7%AC%AC49%E5%91%A8%EF%BC%882026.11.30-2026.12.06%EF%BC%89.md) | 24 | 0 | 2026-11-30 13:25 |
+| [第49周（2026.11.30-2026.12.06）札记主题测试](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F49_%E7%AC%AC49%E5%91%A8%EF%BC%882026.11.30-2026.12.06%EF%BC%89%E6%9C%AD%E8%AE%B0%E4%B8%BB%E9%A2%98%E6%B5%8B%E8%AF%95.md) | 290 | 0 | 2026-12-01 15:22 |
 
 > 口径：字数=去 Markdown 后中文+英文+数字总数，图片=Markdown 图片数。重跑脚本即全量刷新。
