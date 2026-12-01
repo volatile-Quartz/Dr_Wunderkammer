@@ -7,12 +7,12 @@
 ## 文章列表
 | 序号 | 文章标题 | 更新时间 | 篇章统计 | 字数统计 | 插图统计 |
 |:------:|:------------------:|:------------------:|:------:|:------:|:------:|
-| 1 | [「Diary」2026](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 2026-12-01 20:18 | 50 | 128770 | 22 |
-| 2 | [「Diary」2025](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 2026-12-01 17:22 | 57 | 91485 | 0 |
-| 3 | [「Diary」2019](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/21) | 2026-11-18 17:04 | 81 | 13987 | 464 |
-| 4 | [「Diary」2006-2007](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/16) | 2026-10-12 08:52 | 3 | 2054 | 0 |
-| 5 | [「Diary」2002-2003](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/14) | 2026-10-12 08:52 | 3 | 2331 | 0 |
-| 6 | [「Diary」2017-2018](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/20) | 2026-09-09 23:45 | 1 | 12 | 0 |
+| 1 | [「Diary」2026](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 2026-12-01 20:18 | 50 | 110088 | 22 |
+| 2 | [「Diary」2025](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 2026-12-01 17:22 | 57 | 80343 | 0 |
+| 3 | [「Diary」2019](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/21) | 2026-11-18 17:04 | 81 | 14879 | 464 |
+| 4 | [「Diary」2006-2007](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/16) | 2026-10-12 08:52 | 3 | 1790 | 0 |
+| 5 | [「Diary」2002-2003](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/14) | 2026-10-12 08:52 | 3 | 1946 | 0 |
+| 6 | [「Diary」2017-2018](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/20) | 2026-09-09 23:45 | 1 | 13 | 0 |
 | 7 | [「Diary」2024](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/26) | 2026-06-16 17:47 | 1 | 10 | 0 |
 | 8 | [「Diary」2023](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/25) | 2026-06-16 17:46 | 1 | 10 | 0 |
 | 9 | [「Diary」2022](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/24) | 2026-06-16 17:46 | 1 | 10 | 0 |
@@ -28,6 +28,6 @@
 - 周记/月记：203 篇
 - 新增篇章：0
 - 更新篇章：61
-- 总字数：238719
+- 总字数：209139
 - 总插图数：486
-- 最后更新：2026-12-01 20:31:57
+- 最后更新：2026-12-01 21:04:16
