@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr_Wunderkammer · 万象陈列室</title>
+<meta name="description" content="记录自我，留存活过的痕迹。2002 年至今的日记、周记与札记。">
+<meta property="og:title" content="Dr_Wunderkammer · 万象陈列室">
+<meta property="og:description" content="记录自我，留存活过的痕迹。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238a2f2c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f6f1e7' font-family='serif'%3E%E8%90%AC%3C/text%3E%3C/svg%3E">
+<script>
+  try {
+    var dwTheme = localStorage.getItem('dw-theme') ||
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', dwTheme);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="./assets/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="./assets/app.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="返回首页">
+      <span class="seal">萬</span>
+      <span class="brand-text">
+        <b>Dr_Wunderkammer</b>
+        <i>万象陈列室</i>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#/" data-nav="home">编年</a>
+      <a href="#/n" data-nav="notes">札记</a>
+      <a href="#/a" data-nav="archive">归档</a>
+    </nav>
+
+    <div class="tools">
+      <button class="search-open" id="search-open" type="button" aria-label="全文搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+        <span>搜索</span>
+        <kbd id="search-kbd">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="view">
+  <div class="boot">
+    <p class="boot-mark">萬</p>
+    <p>正在打开陈列室…</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-quote">人有两次死亡：第一次是肉体，第二次是被遗忘。</p>
+    <p class="footer-meta">
+      <span>内容来自 <a href="https://github.com/volatile-Quartz/Dr_Wunderkammer" target="_blank" rel="noopener">GitHub Issues</a></span>
+      <span class="dot">·</span>
+      <span>由 GitHub Actions 自动构建</span>
+      <span class="dot">·</span>
+      <a href="https://github.com/volatile-Quartz/Dr_Wunderkammer" target="_blank" rel="noopener">源仓库</a>
+    </p>
+  </div>
+</footer>
+
+<div class="search" id="search" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="全文搜索">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      <input id="search-input" type="search" placeholder="搜索 24 万字日记与札记…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results">
+      <p class="search-empty">输入关键词开始检索</p>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript">本站需要启用 JavaScript 才能阅读。</div>
+</noscript>
+</body>
+</html>
