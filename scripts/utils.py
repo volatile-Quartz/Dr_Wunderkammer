@@ -14,6 +14,8 @@ from datetime import datetime, timedelta, timezone
 
 import github
 
+from scripts.wordcount import count_content_units
+
 # 配置日志
 logging.basicConfig(
     level=logging.INFO,
@@ -203,21 +205,15 @@ def _clean_markdown(text):
 
 
 def _count_words(clean_text):
-    """从纯文本中统计字数：中文单字 + 英文单词 + 数字"""
-    if not clean_text:
-        return 0
-    chinese_chars = len(re.findall(r'[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]', clean_text))
-    english_words = len(re.findall(r'\b[a-zA-Z]+\b', clean_text))
-    numbers = len(re.findall(r'\b\d+\b', clean_text))
-    return chinese_chars + english_words + numbers
+    """兼容旧调用：统一按 scripts.wordcount 的口径统计。"""
+    return count_content_units(clean_text)
 
 
 def get_content_word_count(content):
-    """从文本内容统计字数（去掉 markdown 后真正显示的字符数）"""
+    """从原始 Markdown 内容统计字数（统一口径）。"""
     try:
-        clean = _clean_markdown(content)
-        result = _count_words(clean)
-        logger.debug(f"[STAT] word_count={result}, clean_text_len={len(clean)}, raw_len={len(content) if content else 0}")
+        result = count_content_units(content)
+        logger.debug(f"[STAT] word_count={result}, raw_len={len(content) if content else 0}")
         return result
     except Exception as e:
         logger.error(f"从内容统计字数失败: {str(e)}")
@@ -242,7 +238,7 @@ def get_content_image_count(content):
 def get_issue_word_count(issue):
     """获取 issue 的字数统计（仅统计 issue.body，不含评论）"""
     try:
-        return _count_words(_clean_markdown(issue.body or ""))
+        return count_content_units(issue.body or "")
     except Exception as e:
         logger.error(f"获取issue字数失败 #{issue.number}: {str(e)}")
         return 0

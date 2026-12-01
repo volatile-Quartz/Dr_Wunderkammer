@@ -188,7 +188,7 @@ def split_issue(issue, me, base_dir):
         f.write("| :--: | :-: | :--: | :--: |\n")
         for title, fname, wc, ic, up in stats:
             f.write(f"| [{title}]({make_viewer_url(issue, label_dir, fname)}) | {wc} | {ic} | {up} |\n")
-        f.write("\n> 口径：字数=去 Markdown 后中文+英文+数字总数，图片=Markdown 图片数。重跑脚本即全量刷新。\n")
+        f.write("\n> 口径：字数=汉字/假名按字，英文按词，数字与公式各按 1 个单元；标点、Markdown 标记、HTML 标签、图片不计。图片=Markdown 图片数。重跑脚本即全量刷新。\n")
 
     # 评论明细（含时间戳，供 README 按篇统计新增/更新）
     comment_meta = [

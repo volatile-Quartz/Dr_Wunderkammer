@@ -27,6 +27,10 @@ import sys
 from datetime import datetime, timezone
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+
+from scripts.wordcount import count_content_units
+
 POSTS_DIR = os.path.join(ROOT, "posts")
 INDEX_FILE = os.path.join(POSTS_DIR, "index.json")
 SITE_DIR = os.path.join(ROOT, "site")
@@ -271,12 +275,13 @@ def build_post_notes(md, post_title):
             method = "missing"
             warnings.append({"title": t, "kind": "missing"})
 
-        note_words = len(re.sub(r"\s", "", strip_markdown(body))) if body else 0
+        note_md = append_footnote_defs(body, md) if body else ""
+        note_words = count_content_units(note_md) if note_md else 0
         notes.append(
             {
                 "t": t,
                 "i": i,
-                "md": append_footnote_defs(body, md) if body else "",
+                "md": note_md,
                 "wc": note_words,
                 "m": method,
             }
@@ -291,12 +296,13 @@ def build_post_notes(md, post_title):
         if any(n["t"] == t for n in notes):
             t = t + "（续）"
         body = block["body"].strip()
+        note_md = append_footnote_defs(body, md)
         notes.append(
             {
                 "t": t,
                 "i": len(notes),
-                "md": append_footnote_defs(body, md),
-                "wc": len(re.sub(r"\s", "", strip_markdown(body))),
+                "md": note_md,
+                "wc": count_content_units(note_md),
                 "m": "tag",
             }
         )
@@ -343,7 +349,7 @@ def build_entries():
             seq = parse_seq(name)
             year = guess_year(collection, title, date_start)
             plain = strip_markdown(md)
-            word_count = meta.get("word_count") or len(re.sub(r"\s", "", plain))
+            word_count = count_content_units(md)
             image_count = meta.get("image_count") or 0
 
             post_notes = []
