@@ -1,6 +1,6 @@
 # 「Diary」2026
 
-> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 49 | 生成于 2026-12-01 19:13
+> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 49 | 生成于 2026-12-01 19:14
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
@@ -28,7 +28,7 @@
 | [第22周（2026.05.25-2026.05.31）AQI](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F22_%E7%AC%AC22%E5%91%A8%EF%BC%882026.05.25-2026.05.31%EF%BC%89AQI.md) | 6195 | 0 | 2026-12-01 19:13 |
 | [第23周（2026.06.01-2026.06.07）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F23_%E7%AC%AC23%E5%91%A8%EF%BC%882026.06.01-2026.06.07%EF%BC%89.md) | 3157 | 0 | 2026-11-11 09:17 |
 | [第24周（2026.06.08-2026.06.14）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F24_%E7%AC%AC24%E5%91%A8%EF%BC%882026.06.08-2026.06.14%EF%BC%89.md) | 728 | 0 | 2026-11-11 09:22 |
-| [第25周（2026.06.15-2026.06.21）端午](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F25_%E7%AC%AC25%E5%91%A8%EF%BC%882026.06.15-2026.06.21%EF%BC%89%E7%AB%AF%E5%8D%88.md) | 2152 | 0 | 2026-11-11 09:50 |
+| [第25周（2026.06.15-2026.06.21）端午](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F25_%E7%AC%AC25%E5%91%A8%EF%BC%882026.06.15-2026.06.21%EF%BC%89%E7%AB%AF%E5%8D%88.md) | 2152 | 0 | 2026-12-01 19:14 |
 | [第26周（2026.06.22-2026.06.28）五花八门](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F26_%E7%AC%AC26%E5%91%A8%EF%BC%882026.06.22-2026.06.28%EF%BC%89%E4%BA%94%E8%8A%B1%E5%85%AB%E9%97%A8.md) | 1475 | 0 | 2026-11-11 10:10 |
 | [第27周（2026.06.29-2026.07.05）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F27_%E7%AC%AC27%E5%91%A8%EF%BC%882026.06.29-2026.07.05%EF%BC%89.md) | 1099 | 0 | 2026-11-11 10:13 |
 | [第28周（2026.07.06-2026.07.12）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F28_%E7%AC%AC28%E5%91%A8%EF%BC%882026.07.06-2026.07.12%EF%BC%89.md) | 791 | 0 | 2026-11-11 10:16 |
