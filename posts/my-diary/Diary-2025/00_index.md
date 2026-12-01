@@ -1,6 +1,6 @@
 # 「Diary」2025
 
-> 来源：[issue #27](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 评论数 56 | 生成于 2026-12-01 16:36
+> 来源：[issue #27](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 评论数 56 | 生成于 2026-12-01 16:37
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
@@ -25,7 +25,7 @@
 | [第19周（2025.05.05-2025.05.11）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F19_%E7%AC%AC19%E5%91%A8%EF%BC%882025.05.05-2025.05.11%EF%BC%89.md) | 834 | 0 | 2026-12-01 16:35 |
 | [第20周（2025.05.12-2025.05.18）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F20_%E7%AC%AC20%E5%91%A8%EF%BC%882025.05.12-2025.05.18%EF%BC%89.md) | 530 | 0 | 2026-09-12 19:56 |
 | [第21周（2025.05.19-2025.05.25）世界计量日与米制公约](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F21_%E7%AC%AC21%E5%91%A8%EF%BC%882025.05.19-2025.05.25%EF%BC%89%E4%B8%96%E7%95%8C%E8%AE%A1%E9%87%8F%E6%97%A5%E4%B8%8E%E7%B1%B3%E5%88%B6%E5%85%AC%E7%BA%A6.md) | 864 | 0 | 2026-12-01 16:36 |
-| [第22周（2025.05.26-2025.06.01）APIPA](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F22_%E7%AC%AC22%E5%91%A8%EF%BC%882025.05.26-2025.06.01%EF%BC%89APIPA.md) | 788 | 0 | 2026-09-12 20:08 |
+| [第22周（2025.05.26-2025.06.01）APIPA](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F22_%E7%AC%AC22%E5%91%A8%EF%BC%882025.05.26-2025.06.01%EF%BC%89APIPA.md) | 788 | 0 | 2026-12-01 16:36 |
 | [第23周（2025.06.02-2025.06.08）贝塞尔公式与贝塞尔函数](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F23_%E7%AC%AC23%E5%91%A8%EF%BC%882025.06.02-2025.06.08%EF%BC%89%E8%B4%9D%E5%A1%9E%E5%B0%94%E5%85%AC%E5%BC%8F%E4%B8%8E%E8%B4%9D%E5%A1%9E%E5%B0%94%E5%87%BD%E6%95%B0.md) | 833 | 0 | 2026-09-12 20:12 |
 | [第24周（2025.06.09-2025.06.15）韦伯-费希纳定律；考试与选举](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F24_%E7%AC%AC24%E5%91%A8%EF%BC%882025.06.09-2025.06.15%EF%BC%89%E9%9F%A6%E4%BC%AF-%E8%B4%B9%E5%B8%8C%E7%BA%B3%E5%AE%9A%E5%BE%8B%EF%BC%9B%E8%80%83%E8%AF%95%E4%B8%8E%E9%80%89%E4%B8%BE.md) | 1888 | 0 | 2026-11-12 12:50 |
 | [第25周（2025.06.16-2025.06.22）CFOP](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F25_%E7%AC%AC25%E5%91%A8%EF%BC%882025.06.16-2025.06.22%EF%BC%89CFOP.md) | 1070 | 0 | 2026-09-12 20:34 |
