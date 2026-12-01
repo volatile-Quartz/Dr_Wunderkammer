@@ -16,6 +16,10 @@ on:
       - "site/**"
       - "scripts/build_site.py"
       - ".github/workflows/generate_site.yml"
+  # 内容同步工作流完成后立即重建站点
+  workflow_run:
+    workflows: ["Generate README"]
+    types: [completed]
   # 每日定时兜底：squash（UTC 15:30）后重建站点，
   # 避免 force-push 场景下 push 事件不匹配文件而漏更
   schedule:
@@ -34,6 +38,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
