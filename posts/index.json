@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:16:51.167558+00:00",
+  "generated_at": "2026-12-01T11:17:55.217163+00:00",
   "entries": [
     {
       "path": "my-diary/Diary-2025/00_index.md",
@@ -1358,7 +1358,7 @@
       "word_count": 1116,
       "image_count": 0,
       "file_size": 18811,
-      "sha256_short": "5febfc648e3a6700"
+      "sha256_short": "5be6e94bd8344519"
     },
     {
       "path": "my-diary/Diary-2026/01_第1周（2025.12.29-2026.01.04）元旦；四根说与元素精灵.md",
@@ -1652,10 +1652,10 @@
       "path": "my-diary/Diary-2026/33_第33周（2026.08.10-2026.08.16）BitLocker.md",
       "title": "第33周（2026.08.10-2026.08.16）BitLocker",
       "label": "my-diary/Diary-2026",
-      "word_count": 7064,
+      "word_count": 7063,
       "image_count": 0,
-      "file_size": 39760,
-      "sha256_short": "e62283f9299eb236"
+      "file_size": 39788,
+      "sha256_short": "f7080a33517601ec"
     },
     {
       "path": "my-diary/Diary-2026/34_第34周（2026.08.17-2026.08.23）.md",
