@@ -87,6 +87,17 @@
     return e.t;
   }
 
+  // 编年/归档统一：周次 + 该周札记标题
+  function postDisplayTitle(e) {
+    if (!e) return '';
+    if (e.w) {
+      var notes = state.notesByPost.get(e.p) || [];
+      var titles = notes.map(function (n) { return n.t; }).filter(Boolean);
+      return '第' + e.w + '周' + (titles.length ? '｜' + titles.join('、') : '');
+    }
+    return displayTitle(e);
+  }
+
   function weekBadge(e) {
     if (e.w) return 'W' + pad2(e.w);
     if (e.ds) return e.ds.slice(5).replace('-', '.');
@@ -309,7 +320,7 @@
     return '<a class="post-card" href="#/p/' + encodeURIComponent(e.p) + '">' +
       '<span class="pc-week">' + weekBadge(e) + '</span>' +
       '<div>' +
-        '<h3 class="pc-title">' + titleHTML(displayTitle(e)) + '</h3>' +
+        '<h3 class="pc-title">' + titleHTML(postDisplayTitle(e)) + '</h3>' +
         '<p class="pc-excerpt">' + esc(e.ex || '') + '</p>' +
         '<div class="pc-meta">' + metaLine(e) + '</div>' +
       '</div>' +
@@ -488,7 +499,7 @@
         '<h2>' + esc(collectionName(g.entry)) + '<span>' + g.items.length + ' 篇 · ' + fmtNum(words) + ' 字</span></h2>' +
         g.items.map(function (e) {
           return '<a class="archive-row" href="#/p/' + encodeURIComponent(e.p) + '">' +
-            '<span class="ar-title">' + titleHTML(displayTitle(e)) + '</span>' +
+            '<span class="ar-title">' + titleHTML(postDisplayTitle(e)) + '</span>' +
             '<span class="ar-date">' + esc(e.d || '—') + '</span>' +
             '<span class="ar-wc">' + fmtNum(e.wc) + ' 字</span>' +
           '</a>';
@@ -662,7 +673,7 @@
 
     var token = ++state.postToken;
     state.currentEntry = entry;
-    setTitle(plainTitle(entry.a || entry.t));
+    setTitle(plainTitle(postDisplayTitle(entry)));
     view.innerHTML = '<div class="post-loading"><span class="boot-mark">萬</span><p>正在取出这一页…</p></div>';
 
     fetch(postUrl(path))
@@ -709,7 +720,7 @@
       '<header class="post-head">' +
         '<a class="back" href="#/y/' + encodeURIComponent(entry.yk) + '">← 返回 ' + esc(entry.yl) + '</a>' +
         '<p class="post-overline">' + overline.map(esc).join(' · ') + '</p>' +
-        '<h1 class="post-title">' + titleHTML(entry.t) + '</h1>' +
+        '<h1 class="post-title">' + titleHTML(postDisplayTitle(entry)) + '</h1>' +
         '<div class="post-meta">' + metaLine(entry) +
           '<span class="font-ctrl">字号' +
             '<button type="button" data-size="-1" aria-label="缩小字号">A−</button>' +
@@ -722,8 +733,8 @@
         '<aside class="toc" id="toc" hidden></aside>' +
       '</div>' +
       '<nav class="post-nav" aria-label="上一篇与下一篇">' +
-        (prev ? '<a class="pn-item" href="#/p/' + encodeURIComponent(prev.p) + '"><span class="pn-dir">上一篇</span><span class="pn-title">' + titleHTML(displayTitle(prev)) + '</span></a>' : '<span></span>') +
-        (next ? '<a class="pn-item pn-next" href="#/p/' + encodeURIComponent(next.p) + '"><span class="pn-dir">下一篇</span><span class="pn-title">' + titleHTML(displayTitle(next)) + '</span></a>' : '<span></span>') +
+        (prev ? '<a class="pn-item" href="#/p/' + encodeURIComponent(prev.p) + '"><span class="pn-dir">上一篇</span><span class="pn-title">' + titleHTML(postDisplayTitle(prev)) + '</span></a>' : '<span></span>') +
+        (next ? '<a class="pn-item pn-next" href="#/p/' + encodeURIComponent(next.p) + '"><span class="pn-dir">下一篇</span><span class="pn-title">' + titleHTML(postDisplayTitle(next)) + '</span></a>' : '<span></span>') +
       '</nav>' +
     '</div>';
 
@@ -992,7 +1003,7 @@
   }
 
   function resultHTML(e, idx, terms, textIdx) {
-    var title = e.a || e.t;
+    var title = postDisplayTitle(e) || e.a || e.t;
     var meta = [];
     if (e.yl) meta.push(e.yl);
     if (e.w) meta.push('第' + e.w + '周');

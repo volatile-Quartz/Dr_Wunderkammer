@@ -146,80 +146,13 @@ def year_label(year):
 
 NOTE_TAG_RE = re.compile(r"<note\b([^>]*)>([\s\S]*?)</note>", re.I)
 TITLE_ATTR_RE = re.compile(r"title\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.I)
-ANCHOR_SPLIT_RE = re.compile(r"[；;、,，与和及/]")
 MATCH_STRIP_RE = re.compile(r"[\s\-_·・—–~～（）()《》「」“”\"'.,:：;；/]")
-
-
-def split_anchor_parts(anchor):
-    return [p.strip() for p in ANCHOR_SPLIT_RE.split(anchor) if len(p.strip()) >= 2]
 
 
 def normalize_for_match(text):
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\$[^$]*\$", "", text)
     return MATCH_STRIP_RE.sub("", text).lower()
-
-
-def part_matches(part, text):
-    needle = normalize_for_match(part)
-    if not needle or not text:
-        return False
-    if needle in text:
-        return True
-    # 容忍标题与正文的轻微改写，如「圣瓦伦丁节」对应正文「圣瓦伦丁日」
-    for cut in (1, 2):
-        if len(needle) - cut >= 3 and needle[:-cut] in text:
-            return True
-    return False
-
-
-def collect_list_items(lines):
-    """收集顶层 Markdown 列表项，保持原文顺序。"""
-    items = []
-    i = 0
-    while i < len(lines):
-        m = re.match(r"^[-*+]\s+(.*)$", lines[i])
-        if not m:
-            i += 1
-            continue
-        order = i
-        buf = [m.group(1)]
-        i += 1
-        while i < len(lines):
-            nxt = lines[i]
-            if (
-                re.match(r"^[-*+]\s+", nxt)
-                or re.match(r"^#{1,6}\s+", nxt)
-                or nxt.strip() in ("", "---")
-                or nxt.lstrip().startswith("<note")
-            ):
-                break
-            buf.append(nxt)
-            i += 1
-        items.append({"order": order, "kind": "li", "head": "", "text": "\n".join(buf).strip()})
-    return items
-
-
-def collect_sections(lines):
-    """收集 h2-h4 小节，供以标题承载札记的写法使用。"""
-    sections = []
-    for i, line in enumerate(lines):
-        m = re.match(r"^(#{2,4})\s+(.*)$", line)
-        if not m:
-            continue
-        level = len(m.group(1))
-        j = i + 1
-        buf = []
-        while j < len(lines):
-            nxt = re.match(r"^(#{1,6})\s+", lines[j])
-            if nxt and len(nxt.group(1)) <= level:
-                break
-            buf.append(lines[j])
-            j += 1
-        sections.append(
-            {"order": i, "kind": "hd", "head": m.group(2), "text": "\n".join(buf).strip()}
-        )
-    return sections
 
 
 def parse_note_titles(title):
@@ -242,53 +175,8 @@ def extract_note_blocks(md):
         body = m.group(2).strip()
         if not body:
             continue
-        blocks.append(
-            {
-                "title": title,
-                "body": body,
-                "start": md[: m.start()].count("\n"),
-                "end": md[: m.end()].count("\n"),
-            }
-        )
+        blocks.append({"title": title, "body": body})
     return blocks
-
-
-def note_candidates(md):
-    """把周记拆成候选块（列表项、h2-h4 小节），用于自动定位。"""
-    masked = re.sub(r"```[\s\S]*?```", lambda m: "\n" * m.group(0).count("\n"), md)
-    lines = masked.split("\n")
-    result = []
-    for item in collect_list_items(lines) + collect_sections(lines):
-        source = item["head"] if item["kind"] == "hd" else item["text"]
-        result.append(
-            {
-                "order": item["order"],
-                "kind": item["kind"],
-                "text": item["text"],
-                "norm": normalize_for_match(source),
-            }
-        )
-    return result
-
-
-def select_candidate(candidates, title, used_ranges):
-    """为单个标题选一个尚未使用、匹配度最高的候选块。"""
-    parts = split_anchor_parts(title)
-    best = None
-    best_key = None
-    hits = 0
-    for cand in candidates:
-        if any(a <= cand["order"] <= b for a, b in used_ranges):
-            continue
-        matched = sum(1 for p in parts if part_matches(p, cand["norm"]))
-        if matched == 0:
-            continue
-        key = (matched, len(cand["text"]))
-        if best_key is None or key > best_key:
-            best = cand
-            best_key = key
-            hits = matched
-    return best, hits, len(parts)
 
 
 def collect_footnote_defs(md):
@@ -329,7 +217,7 @@ def append_footnote_defs(body, md):
 def build_post_notes(md, post_title):
     """按分号标题把一篇周记拆成多篇札记。
 
-    优先级：<note title="..."> 标签 > 无标题标签按顺序 > 按标题自动定位。
+    只使用 <note title="..."> 标签定位；无 title 的标签按顺序对应。
     返回 (notes, warnings)。
     """
     titles = parse_note_titles(post_title)
@@ -337,7 +225,6 @@ def build_post_notes(md, post_title):
         return [], []
 
     blocks = extract_note_blocks(md)
-    used_ranges = [(b["start"], b["end"]) for b in blocks]
     assigned = {}
     untitled = []
 
@@ -372,7 +259,6 @@ def build_post_notes(md, post_title):
                 assigned[i] = block
                 break
 
-    candidates = note_candidates(md)
     notes = []
     warnings = []
 
@@ -381,23 +267,9 @@ def build_post_notes(md, post_title):
             body = assigned[i]["body"].strip()
             method = "tag"
         else:
-            cand, hits, parts_n = select_candidate(candidates, t, used_ranges)
-            if cand:
-                body = cand["text"].strip()
-                method = "auto"
-                used_ranges.append((cand["order"], cand["order"]))
-                if hits < parts_n and len(titles) > 1:
-                    warnings.append(
-                        {"title": t, "kind": "partial", "hits": hits, "parts": parts_n,
-                         "order": cand["order"], "text": body}
-                    )
-            else:
-                body = ""
-                method = "missing"
-                warnings.append(
-                    {"title": t, "kind": "missing", "hits": 0,
-                     "parts": len(split_anchor_parts(t)), "order": None, "text": ""}
-                )
+            body = ""
+            method = "missing"
+            warnings.append({"title": t, "kind": "missing"})
 
         note_words = len(re.sub(r"\s", "", strip_markdown(body))) if body else 0
         notes.append(
@@ -428,10 +300,7 @@ def build_post_notes(md, post_title):
                 "m": "tag",
             }
         )
-        warnings.append(
-            {"title": t, "kind": "extra", "hits": 0, "parts": 0,
-             "order": block["start"], "text": body}
-        )
+        warnings.append({"title": t, "kind": "extra"})
 
     return notes, warnings
 
