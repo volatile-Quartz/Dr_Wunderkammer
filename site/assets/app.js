@@ -16,6 +16,9 @@
   var state = {
     data: null,
     byPath: new Map(),
+    notes: [],
+    notesById: new Map(),
+    notesByPost: new Map(),
     search: null,
     searchPromise: null,
     results: [],
@@ -148,9 +151,17 @@
       return { view: 'post', path: raw };
     }
     if (p.indexOf('zj/') === 0) {
-      var notePath = p.slice(3);
-      try { notePath = decodeURIComponent(notePath); } catch (e) { /* keep */ }
-      return { view: 'note', path: notePath };
+      var rest = p.slice(3);
+      var slash = rest.indexOf('/');
+      var postPath = rest;
+      var noteTitle = '';
+      if (slash >= 0) {
+        postPath = rest.slice(0, slash);
+        noteTitle = rest.slice(slash + 1);
+      }
+      try { postPath = decodeURIComponent(postPath); } catch (e) { /* keep */ }
+      try { noteTitle = decodeURIComponent(noteTitle); } catch (e) { /* keep */ }
+      return { view: 'note', path: postPath, title: noteTitle };
     }
     if (p === 'n' || p === 'notes') return { view: 'notes' };
     if (p === 'a' || p === 'archive') return { view: 'archive' };
@@ -187,7 +198,7 @@
       renderPost(route.path);
     } else if (route.view === 'note') {
       setNav('notes');
-      renderNote(route.path);
+      renderNote(route.path, route.title);
     } else if (route.view === 'notes') {
       setNav('notes');
       setTitle('札记');
@@ -205,6 +216,12 @@
 
   function contentEntries() {
     return state.data.entries.filter(function (e) { return !e.idx; });
+  }
+
+  function notesDesc() {
+    return state.notes.slice().sort(function (a, b) {
+      return (b.y || 0) - (a.y || 0) || (b.s || 0) - (a.s || 0) || (b.i || 0) - (a.i || 0);
+    });
   }
 
   /* ---------------- home ---------------- */
@@ -226,9 +243,7 @@
       return (b.s || 0) - (a.s || 0) || String(b.ds).localeCompare(String(a.ds));
     });
 
-    var notes = all.filter(function (e) { return e.a; })
-      .sort(function (a, b) { return (b.y || 0) - (a.y || 0) || (b.s || 0) - (a.s || 0); })
-      .slice(0, 6);
+    var notes = notesDesc().slice(0, 6);
 
     var stats = state.data.stats;
     var yearSpan = yearRange(years);
@@ -302,20 +317,22 @@
     '</a>';
   }
 
-  function noteCardHTML(e) {
-    var words = e.zwc || e.wc;
-    return '<a class="note-card" href="#/zj/' + encodeURIComponent(e.p) + '">' +
-      '<span class="nc-week">' + (e.w ? '第' + e.w + '周 · ' : '') + esc(e.yl) + '</span>' +
-      '<h3 class="nc-anchor">' + titleHTML(e.a) + '</h3>' +
-      '<span class="nc-meta">' + fmtNum(words) + ' 字 · 约 ' + readingTime(words) + ' 分钟</span>' +
+  function noteHref(n) {
+    return '#/zj/' + encodeURIComponent(n.p) + '/' + encodeURIComponent(n.t);
+  }
+
+  function noteCardHTML(n) {
+    return '<a class="note-card" href="' + noteHref(n) + '">' +
+      '<span class="nc-week">' + (n.w ? '第' + n.w + '周 · ' : '') + esc(n.yl) + '</span>' +
+      '<h3 class="nc-anchor">' + titleHTML(n.t) + '</h3>' +
+      '<span class="nc-meta">' + fmtNum(n.wc) + ' 字 · 约 ' + readingTime(n.wc) + ' 分钟</span>' +
     '</a>';
   }
 
   /* ---------------- notes ---------------- */
 
   function renderNotes() {
-    var notes = contentEntries().filter(function (e) { return e.a; });
-    notes.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || (b.s || 0) - (a.s || 0); });
+    var notes = notesDesc();
 
     if (!notes.length) {
       view.innerHTML = '<div class="page"><div class="empty">还没有札记。</div></div>';
@@ -324,20 +341,20 @@
 
     var groups = [];
     var map = {};
-    notes.forEach(function (e) {
-      var key = e.yl;
+    notes.forEach(function (n) {
+      var key = n.yl;
       if (!map[key]) {
         map[key] = { label: key, items: [] };
         groups.push(map[key]);
       }
-      map[key].items.push(e);
+      map[key].items.push(n);
     });
 
     var html = '<div class="page">' +
       '<header class="page-head">' +
         '<p class="overline">Notes &amp; Curiosities</p>' +
         '<h1>札记</h1>' +
-        '<p>周记标题里日期区间之后的主题锚点，就是一篇札记。点击卡片只展示札记本身，页面底部可进入整篇周记：' + notes.length + ' 篇。</p>' +
+        '<p>周记标题日期后的每个主题各为一篇，分号分隔的多篇已独立拆分。点击卡片只展示札记本身，页面底部可进入整篇周记：' + notes.length + ' 篇。</p>' +
       '</header>';
 
     groups.forEach(function (g) {
@@ -353,43 +370,55 @@
 
   /* ---------------- single note ---------------- */
 
-  function renderNote(path) {
-    var entry = state.byPath.get(path);
-    if (!entry || !entry.zj) {
-      var fallback = entry ? entry.p : path;
-      view.innerHTML = '<div class="post-error">这篇札记暂时无法单独提取。' +
-        '<br><br><a href="#/p/' + encodeURIComponent(fallback) + '">阅读整篇周记 →</a>' +
+  function findNote(path, title) {
+    var list = state.notesByPost.get(path) || [];
+    if (title) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].t === title) return list[i];
+      }
+    }
+    return list.length ? list[0] : null;
+  }
+
+  function renderNote(path, title) {
+    var note = findNote(path, title);
+    if (!note) {
+      view.innerHTML = '<div class="post-error">没有找到这篇札记。' +
+        '<br><br><a href="#/p/' + encodeURIComponent(path) + '">阅读整篇周记 →</a>' +
         '<br><br><a href="#/n">← 返回札记列表</a></div>';
       return;
     }
 
-    state.currentNote = entry;
-    setTitle(plainTitle(entry.a));
+    state.currentNote = note;
+    setTitle(plainTitle(note.t));
 
-    var notes = contentEntries().filter(function (e) { return e.a && e.zj; });
-    notes.sort(function (a, b) { return (b.y || 0) - (a.y || 0) || (b.s || 0) - (a.s || 0); });
+    var ordered = notesDesc();
     var idx = -1;
-    for (var i = 0; i < notes.length; i++) {
-      if (notes[i].p === entry.p) { idx = i; break; }
+    for (var i = 0; i < ordered.length; i++) {
+      if (ordered[i].id === note.id) { idx = i; break; }
     }
-    var newer = idx > 0 ? notes[idx - 1] : null;
-    var older = idx >= 0 && idx < notes.length - 1 ? notes[idx + 1] : null;
-    state.noteNav = { prev: newer ? newer.p : '', next: older ? older.p : '' };
+    var newer = idx > 0 ? ordered[idx - 1] : null;
+    var older = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
+    state.noteNav = { prev: newer, next: older };
 
     var overline = '札记';
-    if (entry.yl) overline += ' · ' + entry.yl;
-    if (entry.w) overline += ' · 第' + entry.w + '周';
+    if (note.yl) overline += ' · ' + note.yl;
+    if (note.w) overline += ' · 第' + note.w + '周';
+
+    var bodyHtml = note.md
+      ? renderMarkdown(note.md)
+      : '<p class="note-missing">这篇札记尚未匹配到正文。可以阅读本周全文，定位对应段落。</p>';
 
     view.innerHTML = '<div class="post-wrap">' +
       '<header class="post-head">' +
         '<a class="back" href="#/n">← 返回札记</a>' +
         '<p class="post-overline">' + esc(overline) + '</p>' +
-        '<h1 class="post-title">' + titleHTML(entry.a) + '</h1>' +
+        '<h1 class="post-title">' + titleHTML(note.t) + '</h1>' +
         '<div class="post-meta">' +
-          (entry.d ? '<span>' + esc(entry.d) + '</span>' : '') +
-          '<span>' + fmtNum(entry.zwc || entry.wc) + ' 字</span>' +
-          '<span>约 ' + readingTime(entry.zwc || entry.wc) + ' 分钟</span>' +
-          '<a class="zj-link" href="#/p/' + encodeURIComponent(entry.p) + '">阅读本周全文 →</a>' +
+          (note.d ? '<span>' + esc(note.d) + '</span>' : '') +
+          '<span>' + fmtNum(note.wc) + ' 字</span>' +
+          '<span>约 ' + readingTime(note.wc) + ' 分钟</span>' +
+          '<a class="note-link" href="#/p/' + encodeURIComponent(note.p) + '">阅读本周全文 →</a>' +
           '<span class="font-ctrl">字号' +
             '<button type="button" data-size="-1" aria-label="缩小字号">A−</button>' +
             '<button type="button" data-size="1" aria-label="放大字号">A+</button>' +
@@ -397,12 +426,12 @@
         '</div>' +
       '</header>' +
       '<div class="post-cols">' +
-        '<article class="post-content" id="post-content">' + renderMarkdown(entry.zj) + '</article>' +
+        '<article class="post-content" id="post-content">' + bodyHtml + '</article>' +
         '<aside class="toc" id="toc" hidden></aside>' +
       '</div>' +
       '<nav class="post-nav" aria-label="上一篇与下一篇札记">' +
-        (newer ? '<a class="pn-item" href="#/zj/' + encodeURIComponent(newer.p) + '"><span class="pn-dir">上一篇札记</span><span class="pn-title">' + titleHTML(newer.a) + '</span></a>' : '<span></span>') +
-        (older ? '<a class="pn-item pn-next" href="#/zj/' + encodeURIComponent(older.p) + '"><span class="pn-dir">下一篇札记</span><span class="pn-title">' + titleHTML(older.a) + '</span></a>' : '<span></span>') +
+        (newer ? '<a class="pn-item" href="' + noteHref(newer) + '"><span class="pn-dir">上一篇札记</span><span class="pn-title">' + titleHTML(newer.t) + '</span></a>' : '<span></span>') +
+        (older ? '<a class="pn-item pn-next" href="' + noteHref(older) + '"><span class="pn-dir">下一篇札记</span><span class="pn-title">' + titleHTML(older.t) + '</span></a>' : '<span></span>') +
       '</nav>' +
     '</div>';
 
@@ -475,7 +504,7 @@
 
   var mathBlocks = [];
   var detailsBlocks = [];
-  var zjBlocks = [];
+  var noteBlocks = [];
   var fnDefs = {};
   var fnOrder = [];
 
@@ -550,16 +579,18 @@
   function renderMarkdown(md) {
     mathBlocks = [];
     detailsBlocks = [];
-    zjBlocks = [];
+    noteBlocks = [];
     fnDefs = {};
     fnOrder = [];
 
     md = protectMath(md);
 
-    // 自定义 <zj>…</zj> 札记标签：先占位，渲染时转为独立的札记区块
-    md = md.replace(/<zj(?:\s[^>]*)?>([\s\S]*?)<\/zj>/gi, function (m0, inner) {
-      zjBlocks.push(inner);
-      return '%%ZJ_' + (zjBlocks.length - 1) + '%%';
+    // 自定义 <note title="...">…</note> 札记标签：先占位，渲染时转为独立札记区块
+    md = md.replace(/<note\b([^>]*)>([\s\S]*?)<\/note>/gi, function (m0, attrs, inner) {
+      var tm = /title\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
+      var title = tm ? (tm[1] !== undefined ? tm[1] : (tm[2] || '')) : '';
+      noteBlocks.push({ title: title.trim(), body: inner });
+      return '%%NOTE_' + (noteBlocks.length - 1) + '%%';
     });
 
     md = md.replace(/<details>([\s\S]*?)<\/details>/gi, function (m0, inner) {
@@ -586,18 +617,19 @@
       return '<details>' + sum + body + '</details>';
     });
 
-    function zjSection(idx) {
-      var inner = zjBlocks[idx] || '';
-      var body = window.marked ? window.marked.parse(inner, { gfm: true }) : '<pre>' + esc(inner) + '</pre>';
-      return '<section class="zj-block">' + body + '</section>';
+    function noteSection(idx) {
+      var block = noteBlocks[idx] || { title: '', body: '' };
+      var body = window.marked ? window.marked.parse(block.body, { gfm: true }) : '<pre>' + esc(block.body) + '</pre>';
+      var label = '札记' + (block.title ? ' · ' + esc(block.title) : '');
+      return '<section class="note-block"><div class="note-label">' + label + '</div>' + body + '</section>';
     }
 
-    html = html.replace(/<p>\s*%%ZJ_(\d+)%%\s*<\/p>/g, function (m0, idx) {
-      return zjSection(+idx);
+    html = html.replace(/<p>\s*%%NOTE_(\d+)%%\s*<\/p>/g, function (m0, idx) {
+      return noteSection(+idx);
     });
 
-    html = html.replace(/%%ZJ_(\d+)%%/g, function (m0, idx) {
-      return zjSection(+idx);
+    html = html.replace(/%%NOTE_(\d+)%%/g, function (m0, idx) {
+      return noteSection(+idx);
     });
 
     if (fnOrder.length) {
@@ -660,21 +692,30 @@
 
     var prev = entry.prev ? state.byPath.get(entry.prev) : null;
     var next = entry.next ? state.byPath.get(entry.next) : null;
-    var zjLink = entry.zj
-      ? '<a class="zj-link" href="#/zj/' + encodeURIComponent(entry.p) + '">查看札记 →</a>'
-      : '';
+
+    var postNotes = state.notesByPost.get(entry.p) || [];
+    var notesHtml = '';
+    if (postNotes.length === 1) {
+      notesHtml = '<a class="note-link" href="' + noteHref(postNotes[0]) + '">查看札记 →</a>';
+    } else if (postNotes.length > 1) {
+      notesHtml = '<div class="post-notes"><span class="post-notes-label">本篇札记</span>' +
+        postNotes.map(function (n) {
+          return '<a class="note-chip" href="' + noteHref(n) + '">' + titleHTML(n.t) + '</a>';
+        }).join('') +
+      '</div>';
+    }
 
     view.innerHTML = '<div class="post-wrap">' +
       '<header class="post-head">' +
         '<a class="back" href="#/y/' + encodeURIComponent(entry.yk) + '">← 返回 ' + esc(entry.yl) + '</a>' +
         '<p class="post-overline">' + overline.map(esc).join(' · ') + '</p>' +
         '<h1 class="post-title">' + titleHTML(entry.t) + '</h1>' +
-        '<div class="post-meta">' + metaLine(entry) + zjLink +
+        '<div class="post-meta">' + metaLine(entry) +
           '<span class="font-ctrl">字号' +
             '<button type="button" data-size="-1" aria-label="缩小字号">A−</button>' +
             '<button type="button" data-size="1" aria-label="放大字号">A+</button>' +
           '</span>' +
-        '</div>' +
+        '</div>' + notesHtml +
       '</header>' +
       '<div class="post-cols">' +
         '<article class="post-content" id="post-content">' + html + '</article>' +
@@ -1053,10 +1094,10 @@
     if (!typing && state.route && state.route.view === 'note' && state.noteNav) {
       if (ev.key === 'ArrowLeft' && state.noteNav.prev) {
         ev.preventDefault();
-        location.hash = '#/zj/' + encodeURIComponent(state.noteNav.prev);
+        location.hash = noteHref(state.noteNav.prev);
       } else if (ev.key === 'ArrowRight' && state.noteNav.next) {
         ev.preventDefault();
-        location.hash = '#/zj/' + encodeURIComponent(state.noteNav.next);
+        location.hash = noteHref(state.noteNav.next);
       }
     }
   });
@@ -1074,6 +1115,17 @@
       state.data = data;
       state.byPath = new Map();
       data.entries.forEach(function (e) { state.byPath.set(e.p, e); });
+      state.notes = data.notes || [];
+      state.notesById = new Map();
+      state.notesByPost = new Map();
+      state.notes.forEach(function (n) {
+        state.notesById.set(n.id, n);
+        if (!state.notesByPost.has(n.p)) state.notesByPost.set(n.p, []);
+        state.notesByPost.get(n.p).push(n);
+      });
+      state.notesByPost.forEach(function (list) {
+        list.sort(function (a, b) { return a.i - b.i; });
+      });
       render();
     })
     .catch(function (err) {
