@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:21:42.641837+00:00",
+  "generated_at": "2026-12-01T08:23:02.402226+00:00",
   "entries": [
     {
       "path": "my-diary/Diary-2025/00_index.md",
@@ -1358,7 +1358,7 @@
       "word_count": 1116,
       "image_count": 0,
       "file_size": 18811,
-      "sha256_short": "76c08a3bbd96516a"
+      "sha256_short": "4c35e10339c8a46a"
     },
     {
       "path": "my-diary/Diary-2026/01_第1周（2025.12.29-2026.01.04）元旦；四根说与元素精灵.md",
@@ -1373,10 +1373,10 @@
       "path": "my-diary/Diary-2026/02_第2周（2026.01.05-2026.01.11）胡焕庸线.md",
       "title": "第2周（2026.01.05-2026.01.11）胡焕庸线",
       "label": "my-diary/Diary-2026",
-      "word_count": 3870,
+      "word_count": 3869,
       "image_count": 0,
-      "file_size": 13442,
-      "sha256_short": "a9055aed1db62700"
+      "file_size": 13485,
+      "sha256_short": "3c0a3c5d9c35dd97"
     },
     {
       "path": "my-diary/Diary-2026/03_第3周（2026.01.12-2026.01.18）冷读法与巴纳姆效应.md",
