@@ -1,6 +1,6 @@
 # 「Diary」2025
 
-> 来源：[issue #27](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 评论数 56 | 生成于 2026-12-01 13:51
+> 来源：[issue #27](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/27) | 评论数 56 | 生成于 2026-12-01 16:25
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
@@ -30,7 +30,7 @@
 | [第24周（2025.06.09-2025.06.15）韦伯-费希纳定律；考试与选举](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F24_%E7%AC%AC24%E5%91%A8%EF%BC%882025.06.09-2025.06.15%EF%BC%89%E9%9F%A6%E4%BC%AF-%E8%B4%B9%E5%B8%8C%E7%BA%B3%E5%AE%9A%E5%BE%8B%EF%BC%9B%E8%80%83%E8%AF%95%E4%B8%8E%E9%80%89%E4%B8%BE.md) | 1888 | 0 | 2026-11-12 12:50 |
 | [第25周（2025.06.16-2025.06.22）CFOP](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F25_%E7%AC%AC25%E5%91%A8%EF%BC%882025.06.16-2025.06.22%EF%BC%89CFOP.md) | 1070 | 0 | 2026-09-12 20:34 |
 | [第26周（2025.06.23-2025.06.29）降阶法](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F26_%E7%AC%AC26%E5%91%A8%EF%BC%882025.06.23-2025.06.29%EF%BC%89%E9%99%8D%E9%98%B6%E6%B3%95.md) | 1109 | 0 | 2026-09-12 20:39 |
-| [第27周（2025.06.30-2025.07.06）EIA/TIA-568](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F27_%E7%AC%AC27%E5%91%A8%EF%BC%882025.06.30-2025.07.06%EF%BC%89EIA-TIA-568.md) | 854 | 0 | 2026-09-12 21:02 |
+| [第27周（2025.06.30-2025.07.06）EIA/TIA-568](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F27_%E7%AC%AC27%E5%91%A8%EF%BC%882025.06.30-2025.07.06%EF%BC%89EIA-TIA-568.md) | 854 | 0 | 2026-12-01 16:25 |
 | [第28周（2025.07.07-2025.07.13）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F28_%E7%AC%AC28%E5%91%A8%EF%BC%882025.07.07-2025.07.13%EF%BC%89.md) | 339 | 0 | 2026-09-11 08:52 |
 | [第29周（2025.07.14-2025.07.20）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F29_%E7%AC%AC29%E5%91%A8%EF%BC%882025.07.14-2025.07.20%EF%BC%89.md) | 449 | 0 | 2026-09-10 17:58 |
 | [第30周（2025.07.21-2025.07.27）山椒鱼](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2025%2F30_%E7%AC%AC30%E5%91%A8%EF%BC%882025.07.21-2025.07.27%EF%BC%89%E5%B1%B1%E6%A4%92%E9%B1%BC.md) | 1031 | 0 | 2026-09-12 21:08 |
