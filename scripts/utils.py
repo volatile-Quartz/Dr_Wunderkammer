@@ -14,6 +14,8 @@ from datetime import datetime, timedelta, timezone
 
 import github
 
+from scripts.wordcount import count_content_units
+
 # 配置日志
 logging.basicConfig(
     level=logging.INFO,
@@ -76,8 +78,9 @@ def get_me(user):
     schedule 自动触发）可能仍返回旧名，单字符串严格比较会全部失配，
     导致 README 文章列表/统计被清空。因此返回多候选：
     - GITHUB_REPOSITORY 的所有者：跟随仓库改名，恒为当前用户名，最可靠
-    - GITHUB_ACTOR：触发事件的具体用户，作为补充（过滤机器人账号 [bot]）
     - 本地运行：token 对应的当前登录用户
+    注意：不把 GITHUB_ACTOR 加入白名单，否则公开仓库里任意评论者都会被
+    误认为仓库所有者，从而把外部内容写进站点。
     任一候选命中即视为本人（is_me 支持列表）。
     """
     try:
@@ -89,11 +92,6 @@ def get_me(user):
                 owner = repo_name.split('/')[0]
                 candidates.append(owner)
                 logger.info(f"在GitHub Actions环境中，使用仓库所有者: {owner}")
-            # GITHUB_ACTOR 是触发 action 的用户名，作为补充（排除机器人账号）
-            actor = os.getenv("GITHUB_ACTOR", "")
-            if actor and not actor.endswith("[bot]"):
-                candidates.append(actor)
-                logger.info(f"在GitHub Actions环境中，使用 GITHUB_ACTOR: {actor}")
             if candidates:
                 return _dedupe(candidates)
             logger.info("在GitHub Actions环境中，使用默认用户名")
@@ -203,21 +201,15 @@ def _clean_markdown(text):
 
 
 def _count_words(clean_text):
-    """从纯文本中统计字数：中文单字 + 英文单词 + 数字"""
-    if not clean_text:
-        return 0
-    chinese_chars = len(re.findall(r'[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]', clean_text))
-    english_words = len(re.findall(r'\b[a-zA-Z]+\b', clean_text))
-    numbers = len(re.findall(r'\b\d+\b', clean_text))
-    return chinese_chars + english_words + numbers
+    """兼容旧调用：统一按 scripts.wordcount 的口径统计。"""
+    return count_content_units(clean_text)
 
 
 def get_content_word_count(content):
-    """从文本内容统计字数（去掉 markdown 后真正显示的字符数）"""
+    """从原始 Markdown 内容统计字数（统一口径）。"""
     try:
-        clean = _clean_markdown(content)
-        result = _count_words(clean)
-        logger.debug(f"[STAT] word_count={result}, clean_text_len={len(clean)}, raw_len={len(content) if content else 0}")
+        result = count_content_units(content)
+        logger.debug(f"[STAT] word_count={result}, raw_len={len(content) if content else 0}")
         return result
     except Exception as e:
         logger.error(f"从内容统计字数失败: {str(e)}")
@@ -242,7 +234,7 @@ def get_content_image_count(content):
 def get_issue_word_count(issue):
     """获取 issue 的字数统计（仅统计 issue.body，不含评论）"""
     try:
-        return _count_words(_clean_markdown(issue.body or ""))
+        return count_content_units(issue.body or "")
     except Exception as e:
         logger.error(f"获取issue字数失败 #{issue.number}: {str(e)}")
         return 0

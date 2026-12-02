@@ -802,14 +802,45 @@ kbd {
   color: var(--ink-faint);
 }
 
-.zj-link {
+.note-link {
   color: var(--accent);
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   padding-bottom: 1px;
   transition: border-color .16s ease;
 }
 
-.zj-link:hover { border-bottom-color: var(--accent); }
+.note-link:hover { border-bottom-color: var(--accent); }
+
+.post-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+}
+
+.post-notes-label {
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--ink-faint);
+}
+
+.note-chip {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+}
+
+.note-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-soft);
+}
 
 .font-ctrl {
   display: inline-flex;
@@ -993,7 +1024,7 @@ body.search-open { overflow: hidden; }
 
 .post-content .math-display { overflow-x: auto; padding: .4em 0; }
 
-.post-content .zj-block {
+.post-content .note-block {
   margin: 1.6em 0;
   padding: 18px 22px 4px;
   border: 1px solid var(--line);
@@ -1002,8 +1033,7 @@ body.search-open { overflow: hidden; }
   background: var(--panel);
 }
 
-.post-content .zj-block::before {
-  content: "札记";
+.post-content .note-label {
   display: block;
   margin-bottom: 10px;
   font-size: 10px;
@@ -1011,7 +1041,15 @@ body.search-open { overflow: hidden; }
   color: var(--accent);
 }
 
-.post-content .zj-block > :last-child { margin-bottom: 0; }
+.post-content .note-block > :last-child { margin-bottom: 0; }
+
+.post-content .note-missing {
+  padding: 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  color: var(--ink-faint);
+  text-align: center;
+}
 
 .post-content sup.fn-ref a {
   color: var(--accent);

@@ -16,6 +16,10 @@ on:
       - "site/**"
       - "scripts/build_site.py"
       - ".github/workflows/generate_site.yml"
+  # 内容同步工作流完成后立即重建站点
+  workflow_run:
+    workflows: ["Generate README"]
+    types: [completed]
   # 每日定时兜底：squash（UTC 15:30）后重建站点，
   # 避免 force-push 场景下 push 事件不匹配文件而漏更
   schedule:
@@ -34,25 +38,41 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # 只有 issue / 评论驱动的同步才延迟；代码 push、定时同步立即部署。
+      # 新的 issue 同步完成会通过 concurrency 取消本次等待，重新计时。
+      # 想改成 1 小时，可在仓库 Variables 设置 SITE_DEPLOY_DELAY_MINUTES=60。
+      - name: Debounce content updates
+        if: github.event_name == 'workflow_run' && (github.event.workflow_run.event == 'issues' || github.event.workflow_run.event == 'issue_comment')
+        env:
+          DELAY_MINUTES: ${{ vars.SITE_DEPLOY_DELAY_MINUTES || '30' }}
+        run: |
+          minutes="${DELAY_MINUTES:-30}"
+          case "$minutes" in
+            ''|*[!0-9]*) minutes=30 ;;
+          esac
+          echo "Content sync completed; waiting ${minutes} minutes for further edits..."
+          sleep $((minutes * 60))
+
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Build site
         run: python3 scripts/build_site.py --out _site
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

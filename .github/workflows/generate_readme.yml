@@ -27,29 +27,45 @@ on:
   # 手动触发
   workflow_dispatch:
 
+permissions:
+  contents: write
+  issues: read
+
 jobs:
   # 合并为单 job：生成 posts → 生成 README → 一次 commit → 一次 push
   generate-all:
+    # 公开仓库里任何人都能评论 issue；只允许仓库所有者的事件进入生成流程，
+    # 同时排除 Pull Request 评论，避免外部内容注入站点。
+    if: |
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == github.repository_owner) ||
+      (github.event_name == 'issue_comment' &&
+       github.event.comment.user.login == github.repository_owner &&
+       github.event.issue.user.login == github.repository_owner &&
+       github.event.issue.pull_request == null)
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       TZ: Asia/Shanghai
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install PyGithub
+          pip install "PyGithub==2.8.1"
 
       # ========== Step 0: 运行单元测试（跨环境一致性验证） ==========
       - name: Run unit tests
@@ -58,9 +74,9 @@ jobs:
           python -m unittest scripts.test_utils -v
           echo "=== 所有测试通过 ==="
 
-      # ========== Step 1: 按评论拆分 issue 生成 posts/ 下的 md（非 schedule 时执行） ==========
+      # ========== Step 1: 按评论拆分 issue 生成 posts/ 下的 md ==========
+      # 定时任务也执行全量重建，作为事件触发被取消/失败时的兜底
       - name: Generate issue .md files
-        if: github.event_name != 'schedule'
         run: |
           ISSUE_NUMBER=""
           if [ "${{ github.event_name }}" == "issues" ] || [ "${{ github.event_name }}" == "issue_comment" ]; then
@@ -146,15 +162,27 @@ jobs:
 
           git commit -m "Auto-update: $today"
 
-          # 拉取远程最新并 rebase
-          git fetch origin master
-          if ! git rebase origin/master; then
-            echo "Rebase 冲突，中止并使用 merge 策略（优先保留本地生成内容）"
-            git rebase --abort
-            git merge origin/master -X ours -m "Auto-update: $today"
+          # 先推送已提交的内容；失败时重新 fetch/rebase 后重试。
+          # 不把未提交的 stash 恢复放在这里，避免脏工作区阻塞 rebase。
+          push_ok=false
+          for attempt in 1 2 3; do
+            git fetch origin master
+            if ! git rebase origin/master; then
+              echo "Rebase 冲突，中止并使用 merge 策略（优先保留本地生成内容）"
+              git rebase --abort
+              git merge origin/master -X ours -m "Auto-update: $today"
+            fi
+            if git push origin HEAD:master; then
+              push_ok=true
+              break
+            fi
+            echo "Push 被拒绝（第 ${attempt} 次），5 秒后重试"
+            sleep 5
+          done
+          if [ "$push_ok" != true ]; then
+            echo "Push 重试 3 次仍失败"
+            exit 1
           fi
 
-          # 恢复 stash
+          # 恢复 stash（未提交的无关变更只保留在 runner，不参与 push）
           git stash pop 2>/dev/null || echo "No stash to restore"
-
-          git push origin HEAD:master

@@ -214,8 +214,33 @@ class TestContentWordCount(unittest.TestCase):
     def test_markdown_content(self):
         content = "# 标题\n\n这是一段**加粗**的文本，包含[链接](url)和图片![img](url)"
         result = get_content_word_count(content)
-        # "标题" (2) + "这是一段加粗的文本，包含链接和图片" (14 + some)
+        # "标题" (2) + "这是一段加粗的文本，包含链接和图片" 的汉字数
         self.assertGreater(result, 0)
+
+    def test_punctuation_excluded(self):
+        """中文标点不计入字数"""
+        result = get_content_word_count("你好，世界！")
+        self.assertEqual(result, 4)
+
+    def test_formula_counts_as_one(self):
+        """每条公式只算 1 个字"""
+        result = get_content_word_count("公式 $E=mc^2$ 成立")
+        self.assertEqual(result, 5)  # 公式 2 + 公式 1 + 成立 2
+
+    def test_number_and_unit_counts_as_one(self):
+        """数字串与紧贴单位算 1 个"""
+        result = get_content_word_count("500mL 35% 1961")
+        self.assertEqual(result, 3)
+
+    def test_image_excluded(self):
+        """图片（含 alt）不计入字数"""
+        result = get_content_word_count("文字 ![alt](url)")
+        self.assertEqual(result, 2)
+
+    def test_code_block_counted_as_text(self):
+        """代码块内容按普通文本计入"""
+        result = get_content_word_count("文字\n```python\nprint(123)\n```")
+        self.assertEqual(result, 4)  # 文字 2 + print 1 + 123 1
 
     def test_empty_content(self):
         result = get_content_word_count("")
@@ -326,10 +351,10 @@ class TestCrossPlatformConsistency(unittest.TestCase):
         # 标题: 测试文章 = 4 CJK
         # 正文: 这一篇文章共有二十五个汉字外加五个英文单词 = 21 CJK
         # hello = 1 English word
-        # 。(CJK标点 U+3002) x2 = 2 CJK
         # 结束 = 2 CJK
-        # 总计: 4+21+2 = 27 CJK汉字 + 2 CJK标点 = 29 CJK + 1 English word = 30
-        self.assertEqual(wc, 29, f"预期字数=29, 实际={wc}")
+        # 中文标点不计入
+        # 总计: 4+21+2 = 27 CJK + 1 English word = 28
+        self.assertEqual(wc, 28, f"预期字数=28, 实际={wc}")
         self.assertEqual(ic, 2, f"预期图片数=2, 实际={ic}")
 
         # 验证跨平台一致性

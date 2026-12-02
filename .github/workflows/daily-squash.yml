@@ -1,9 +1,13 @@
 name: Daily Commit Squash
 
 # 互斥锁：与 generate_readme 共享同一组，防止并行写入 master
+# 不取消进行中的内容同步：如果 23:30 时同步仍在跑，本次 squash 排队等待
 concurrency:
   group: master-branch-write
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 on:
   # 每天 UTC 时间 15:30（北京时间 23:30）执行，晚于 generate（22:15）收拢当天提交
@@ -22,7 +26,7 @@ jobs:
     steps:
       # 1. 检出代码（需要完整历史）
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0  # 获取完整历史
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -27,6 +27,10 @@ import sys
 from datetime import datetime, timezone
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+
+from scripts.wordcount import count_content_units
+
 POSTS_DIR = os.path.join(ROOT, "posts")
 INDEX_FILE = os.path.join(POSTS_DIR, "index.json")
 SITE_DIR = os.path.join(ROOT, "site")
@@ -144,13 +148,9 @@ def year_label(year):
 
 # ==================== 札记提取 ====================
 
-ZJ_TAG_RE = re.compile(r"<zj(?:\s[^>]*)?>([\s\S]*?)</zj>", re.I)
-ANCHOR_SPLIT_RE = re.compile(r"[；;、,，与和及/]")
+NOTE_TAG_RE = re.compile(r"<note\b([^>]*)>([\s\S]*?)</note>", re.I)
+TITLE_ATTR_RE = re.compile(r"title\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.I)
 MATCH_STRIP_RE = re.compile(r"[\s\-_·・—–~～（）()《》「」“”\"'.,:：;；/]")
-
-
-def split_anchor_parts(anchor):
-    return [p.strip() for p in ANCHOR_SPLIT_RE.split(anchor) if len(p.strip()) >= 2]
 
 
 def normalize_for_match(text):
@@ -159,108 +159,28 @@ def normalize_for_match(text):
     return MATCH_STRIP_RE.sub("", text).lower()
 
 
-def part_matches(part, text):
-    needle = normalize_for_match(part)
-    if not needle or not text:
-        return False
-    if needle in text:
-        return True
-    # 容忍标题与正文的轻微改写，如「圣瓦伦丁节」对应正文「圣瓦伦丁日」
-    for cut in (1, 2):
-        if len(needle) - cut >= 3 and needle[:-cut] in text:
-            return True
-    return False
-
-
-def collect_list_items(lines):
-    """收集顶层 Markdown 列表项，保持原文顺序。"""
-    items = []
-    i = 0
-    while i < len(lines):
-        m = re.match(r"^[-*+]\s+(.*)$", lines[i])
-        if not m:
-            i += 1
-            continue
-        order = i
-        buf = [m.group(1)]
-        i += 1
-        while i < len(lines):
-            nxt = lines[i]
-            if (
-                re.match(r"^[-*+]\s+", nxt)
-                or re.match(r"^#{1,6}\s+", nxt)
-                or nxt.strip() in ("", "---")
-                or nxt.lstrip().startswith("<zj")
-            ):
-                break
-            buf.append(nxt)
-            i += 1
-        items.append({"order": order, "kind": "li", "head": "", "text": "\n".join(buf).strip()})
-    return items
-
-
-def collect_sections(lines):
-    """收集 h2-h4 小节，供以标题承载札记的写法使用。"""
-    sections = []
-    for i, line in enumerate(lines):
-        m = re.match(r"^(#{2,4})\s+(.*)$", line)
-        if not m:
-            continue
-        level = len(m.group(1))
-        j = i + 1
-        buf = []
-        while j < len(lines):
-            nxt = re.match(r"^(#{1,6})\s+", lines[j])
-            if nxt and len(nxt.group(1)) <= level:
-                break
-            buf.append(lines[j])
-            j += 1
-        sections.append(
-            {"order": i, "kind": "hd", "head": m.group(2), "text": "\n".join(buf).strip()}
-        )
-    return sections
-
-
-def auto_extract_note(md, anchor):
-    """未使用 <zj> 标签时，按标题锚点定位对应的列表项或小节。"""
+def parse_note_titles(title):
+    """从周记 H1 标题中取出分号分隔的固定札记标题。"""
+    anchor = parse_anchor(title)
     if not anchor:
-        return ""
-    parts = split_anchor_parts(anchor)
-    if not parts:
-        return ""
+        return []
+    return [t.strip() for t in re.split(r"[；;]", anchor) if t.strip()]
 
-    masked = re.sub(r"```[\s\S]*?```", lambda m: "\n" * m.group(0).count("\n"), md)
-    lines = masked.split("\n")
 
-    candidates = []
-    for item in collect_list_items(lines) + collect_sections(lines):
-        source = item["head"] if item["kind"] == "hd" else item["text"]
-        text = normalize_for_match(source)
-        hits = {p for p in parts if part_matches(p, text)}
-        if hits:
-            candidates.append((item, hits))
-
-    remaining = set(parts)
-    chosen = []
-    while remaining:
-        best = None
-        best_key = None
-        for item, hits in candidates:
-            if item in [c[0] for c in chosen]:
-                continue
-            key = (len(hits & remaining), len(item["text"]))
-            if key[0] == 0:
-                continue
-            if best_key is None or key > best_key:
-                best = (item, hits)
-                best_key = key
-        if not best:
-            break
-        chosen.append(best)
-        remaining -= best[1]
-
-    chosen.sort(key=lambda x: x[0]["order"])
-    return "\n\n".join(x[0]["text"].strip() for x in chosen if x[0]["text"].strip())
+def extract_note_blocks(md):
+    """解析 <note title="...">…</note> 块，保留行号范围。"""
+    blocks = []
+    for m in NOTE_TAG_RE.finditer(md):
+        attrs = m.group(1) or ""
+        tm = TITLE_ATTR_RE.search(attrs)
+        title = ""
+        if tm:
+            title = (tm.group(1) if tm.group(1) is not None else (tm.group(2) or "")).strip()
+        body = m.group(2).strip()
+        if not body:
+            continue
+        blocks.append({"title": title, "body": body})
+    return blocks
 
 
 def collect_footnote_defs(md):
@@ -283,21 +203,10 @@ def collect_footnote_defs(md):
     return defs
 
 
-def extract_note(md, anchor):
-    """返回 (札记 Markdown, 识别方式, 札记字数)。"""
-    tagged = [b.strip() for b in ZJ_TAG_RE.findall(md) if b.strip()]
-    if tagged:
-        body = "\n\n".join(tagged)
-        method = "tag"
-    else:
-        body = auto_extract_note(md, anchor)
-        method = "auto" if body else ""
+def append_footnote_defs(body, md):
+    """把周记末尾与札记相关的脚注定义附到札记正文。"""
     if not body:
-        return "", "", 0
-
-    note_words = len(re.sub(r"\s", "", strip_markdown(body)))
-
-    # 把周记末尾的脚注定义附到札记，保证独立页面可读
+        return ""
     defs = collect_footnote_defs(md)
     refs = []
     for fid in re.findall(r"\[\^([^\]]+)\]", body):
@@ -306,8 +215,100 @@ def extract_note(md, anchor):
     extra = [defs[fid] for fid in refs if fid in defs]
     if extra:
         body = body.rstrip() + "\n\n" + "\n".join(extra)
+    return body
 
-    return body, method, note_words
+
+def build_post_notes(md, post_title):
+    """按分号标题把一篇周记拆成多篇札记。
+
+    只使用 <note title="..."> 标签定位；无 title 的标签按顺序对应。
+    返回 (notes, warnings)。
+    """
+    titles = parse_note_titles(post_title)
+    if not titles:
+        return [], []
+
+    blocks = extract_note_blocks(md)
+    assigned = {}
+    untitled = []
+
+    for block in blocks:
+        if not block["title"]:
+            untitled.append(block)
+            continue
+        key = normalize_for_match(block["title"])
+        found = None
+        for i, t in enumerate(titles):
+            if i in assigned:
+                continue
+            if normalize_for_match(t) == key:
+                found = i
+                break
+        if found is None:
+            for i, t in enumerate(titles):
+                if i in assigned:
+                    continue
+                nt = normalize_for_match(t)
+                if key and (key in nt or nt in key):
+                    found = i
+                    break
+        if found is None:
+            untitled.append(block)
+        else:
+            assigned[found] = block
+
+    for block in untitled:
+        for i in range(len(titles)):
+            if i not in assigned:
+                assigned[i] = block
+                break
+
+    notes = []
+    warnings = []
+
+    for i, t in enumerate(titles):
+        if i in assigned:
+            body = assigned[i]["body"].strip()
+            method = "tag"
+        else:
+            body = ""
+            method = "missing"
+            warnings.append({"title": t, "kind": "missing"})
+
+        note_md = append_footnote_defs(body, md) if body else ""
+        note_words = count_content_units(note_md) if note_md else 0
+        notes.append(
+            {
+                "t": t,
+                "i": i,
+                "md": note_md,
+                "wc": note_words,
+                "m": method,
+            }
+        )
+
+    # 标签数量多于标题、或标题属性无法匹配时，保留为额外札记
+    assigned_ids = {id(b) for b in assigned.values()}
+    for block in blocks:
+        if id(block) in assigned_ids:
+            continue
+        t = block["title"] or ("未命名札记 %d" % (len(notes) + 1))
+        if any(n["t"] == t for n in notes):
+            t = t + "（续）"
+        body = block["body"].strip()
+        note_md = append_footnote_defs(body, md)
+        notes.append(
+            {
+                "t": t,
+                "i": len(notes),
+                "md": note_md,
+                "wc": count_content_units(note_md),
+                "m": "tag",
+            }
+        )
+        warnings.append({"title": t, "kind": "extra"})
+
+    return notes, warnings
 
 
 def load_index():
@@ -322,6 +323,8 @@ def load_index():
 def build_entries():
     index_map, index_generated = load_index()
     entries = []
+    all_notes = []
+    note_warnings = []
 
     for root, _dirs, files in os.walk(POSTS_DIR):
         for name in files:
@@ -346,12 +349,26 @@ def build_entries():
             seq = parse_seq(name)
             year = guess_year(collection, title, date_start)
             plain = strip_markdown(md)
-            word_count = meta.get("word_count") or len(re.sub(r"\s", "", plain))
+            word_count = count_content_units(md)
             image_count = meta.get("image_count") or 0
 
-            note_md, note_method, note_wc = ("", "", 0)
+            post_notes = []
             if not is_index:
-                note_md, note_method, note_wc = extract_note(md, anchor)
+                post_notes, warnings = build_post_notes(md, title)
+                for n in post_notes:
+                    n.update(
+                        {
+                            "id": rel + "::" + str(n["i"]),
+                            "p": rel,
+                            "y": year,
+                            "yl": year_label(year),
+                            "w": week,
+                            "d": date_label,
+                            "s": seq,
+                        }
+                    )
+                all_notes.extend(post_notes)
+                note_warnings.extend([dict(w, p=rel) for w in warnings])
 
             entries.append(
                 {
@@ -366,9 +383,7 @@ def build_entries():
                     "w": week,
                     "s": seq,
                     "a": anchor,
-                    "zj": note_md,
-                    "zm": note_method,
-                    "zwc": note_wc,
+                    "nc": len(post_notes),
                     "d": date_label,
                     "ds": date_start,
                     "de": date_end,
@@ -379,6 +394,9 @@ def build_entries():
                     "_text": plain,
                 }
             )
+
+    # 札记按年份、周次、篇内顺序排列
+    all_notes.sort(key=lambda n: (n["y"], n["s"], n["i"]))
 
     # 自然阅读顺序：年份、日期/序号
     entries.sort(key=lambda e: (e["y"], e["ds"] or "", e["c"], e["s"]))
@@ -401,7 +419,7 @@ def build_entries():
         "posts": len(content),
         "words": sum(e["wc"] for e in content),
         "images": sum(e["ic"] for e in content),
-        "notes": sum(1 for e in content if e["a"]),
+        "notes": len(all_notes),
         "collections": len({e["c"] for e in content}),
         "years": len({e["y"] for e in content if e["y"]}),
         "generated_at": index_generated
@@ -442,7 +460,7 @@ def build_entries():
         coll_map.values(), key=lambda x: (-x["year"] if x["year"] else 1, x["label"])
     )
 
-    return entries, content, stats, years, collections
+    return entries, content, stats, years, collections, all_notes, note_warnings
 
 
 def write_json(path, payload):
@@ -466,7 +484,7 @@ def main():
     if not os.path.isdir(SITE_DIR):
         raise SystemExit("缺少 site/ 目录（前端源码）")
 
-    entries, content, stats, years, collections = build_entries()
+    entries, content, stats, years, collections, notes, note_warnings = build_entries()
 
     # 1. 前端静态文件
     shutil.copytree(SITE_DIR, out, dirs_exist_ok=True)
@@ -498,6 +516,7 @@ def main():
             "years": years,
             "collections": collections,
             "entries": public_entries,
+            "notes": notes,
         },
     )
 
@@ -542,6 +561,11 @@ def main():
             stats["years"],
         )
     )
+
+    if note_warnings:
+        print("札记待核对 %d 条：" % len(note_warnings), file=sys.stderr)
+        for w in note_warnings:
+            print("  [%s] %s | %s" % (w.get("kind"), w.get("p", ""), w.get("title", "")), file=sys.stderr)
 
 
 if __name__ == "__main__":

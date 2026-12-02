@@ -1,10 +1,21 @@
 # 「Diary」2006-2007
 
-> 来源：[issue #16](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/16) | 评论数 2 | 生成于 2026-12-01 13:51
+> 来源：[issue #16](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/16) | 评论数 13 | 生成于 2026-12-02 20:27
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
-| [2006（丙戌）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F01_2006%EF%BC%88%E4%B8%99%E6%88%8C%EF%BC%89.md) | 708 | 0 | 2026-06-16 17:23 |
-| [2007（丁亥）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F02_2007%EF%BC%88%E4%B8%81%E4%BA%A5%EF%BC%89.md) | 1210 | 0 | 2026-06-16 17:23 |
+| [2006-11-30（星期四）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F01_2006-11-30%EF%BC%88%E6%98%9F%E6%9C%9F%E5%9B%9B%EF%BC%89.md) | 192 | 0 | 2026-12-01 23:25 |
+| [2006-12-04（星期一）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F02_2006-12-04%EF%BC%88%E6%98%9F%E6%9C%9F%E4%B8%80%EF%BC%89.md) | 144 | 0 | 2026-12-01 23:25 |
+| [2006-12-27（星期三）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F03_2006-12-27%EF%BC%88%E6%98%9F%E6%9C%9F%E4%B8%89%EF%BC%89.md) | 182 | 0 | 2026-12-01 23:25 |
+| [2006-12-31（星期日）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F04_2006-12-31%EF%BC%88%E6%98%9F%E6%9C%9F%E6%97%A5%EF%BC%89.md) | 102 | 0 | 2026-12-01 23:26 |
+| [2007-01-09（星期二）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F05_2007-01-09%EF%BC%88%E6%98%9F%E6%9C%9F%E4%BA%8C%EF%BC%89.md) | 109 | 0 | 2026-12-01 23:26 |
+| [2007-01-25（星期四）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F06_2007-01-25%EF%BC%88%E6%98%9F%E6%9C%9F%E5%9B%9B%EF%BC%89.md) | 161 | 0 | 2026-12-01 23:26 |
+| [2007-01-27（星期六）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F07_2007-01-27%EF%BC%88%E6%98%9F%E6%9C%9F%E5%85%AD%EF%BC%89.md) | 115 | 0 | 2026-12-01 23:27 |
+| [2007-05-03（星期四）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F08_2007-05-03%EF%BC%88%E6%98%9F%E6%9C%9F%E5%9B%9B%EF%BC%89.md) | 175 | 0 | 2026-12-01 23:27 |
+| [2007-08-16（星期四）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F09_2007-08-16%EF%BC%88%E6%98%9F%E6%9C%9F%E5%9B%9B%EF%BC%89.md) | 212 | 0 | 2026-12-01 23:27 |
+| [2007-08-17（星期五）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F10_2007-08-17%EF%BC%88%E6%98%9F%E6%9C%9F%E4%BA%94%EF%BC%89.md) | 70 | 0 | 2026-12-01 23:27 |
+| [2007-08-18（星期六）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F11_2007-08-18%EF%BC%88%E6%98%9F%E6%9C%9F%E5%85%AD%EF%BC%89.md) | 49 | 0 | 2026-12-01 23:27 |
+| [2007-08-19（星期日）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F12_2007-08-19%EF%BC%88%E6%98%9F%E6%9C%9F%E6%97%A5%EF%BC%89.md) | 126 | 0 | 2026-12-01 23:27 |
+| [2007-08-22（星期三）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2006-2007%2F13_2007-08-22%EF%BC%88%E6%98%9F%E6%9C%9F%E4%B8%89%EF%BC%89.md) | 46 | 0 | 2026-12-01 23:28 |
 
-> 口径：字数=去 Markdown 后中文+英文+数字总数，图片=Markdown 图片数。重跑脚本即全量刷新。
+> 口径：字数=汉字/假名按字，英文按词，数字与公式各按 1 个单元；标点、Markdown 标记、HTML 标签、图片不计。图片=Markdown 图片数。重跑脚本即全量刷新。
