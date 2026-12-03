@@ -468,6 +468,12 @@ kbd {
 
 /* ---------- home layout ---------- */
 
+.section-recent { padding-bottom: 96px; }
+
+.recent-list { border-top: 1px solid var(--line-strong); }
+
+.chronicle-layout { padding-top: 48px; }
+
 .layout {
   max-width: var(--max);
   margin: 0 auto;

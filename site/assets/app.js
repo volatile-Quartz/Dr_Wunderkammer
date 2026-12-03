@@ -193,9 +193,10 @@
     if (p.indexOf('y/') === 0) {
       var y = p.slice(2);
       try { y = decodeURIComponent(y); } catch (e) { /* keep */ }
-      return { view: 'home', year: y };
+      return { view: 'chronicle', year: y };
     }
-    return { view: 'home', year: '' };
+    if (p === 'y' || p === 'chronicle') return { view: 'chronicle', year: '' };
+    return { view: 'home' };
   }
 
   function render() {
@@ -214,8 +215,8 @@
     state.noteNav = null;
     closeSearch();
 
-    // 仅年份筛选变化时保留滚动位置，避免点击年份导航跳回页面顶部
-    var keepScroll = !!(prevRoute && prevRoute.view === 'home' && route.view === 'home');
+    // 仅编年年份筛选变化时保留滚动位置，避免点击年份导航跳回页面顶部
+    var keepScroll = !!(prevRoute && prevRoute.view === 'chronicle' && route.view === 'chronicle');
     if (!keepScroll) window.scrollTo(0, 0);
 
     if (route.view === 'post') {
@@ -232,10 +233,13 @@
       setNav('archive');
       setTitle('归档');
       renderArchive();
+    } else if (route.view === 'chronicle') {
+      setNav('chronicle');
+      renderChronicle(route.year);
     } else {
       setNav('home');
       setTitle('');
-      renderHome(route.year);
+      renderHome();
     }
   }
 
@@ -251,9 +255,68 @@
 
   /* ---------------- home ---------------- */
 
-  function renderHome(yearKey) {
+  function realYears() {
     // 编年只展示真实年份，专题等非年份集合仍保留在归档与搜索中
-    var years = (state.data.years || []).filter(function (y) { return y.key !== 'misc'; });
+    return (state.data.years || []).filter(function (y) { return y.key !== 'misc'; });
+  }
+
+  function recentPosts(limit) {
+    return contentEntries().slice().sort(function (a, b) {
+      return (b.y || 0) - (a.y || 0) || (b.s || 0) - (a.s || 0) || String(b.ds || '').localeCompare(String(a.ds || ''));
+    }).slice(0, limit);
+  }
+
+  function heroHTML(years) {
+    var stats = state.data.stats;
+    var yearSpan = yearRange(years);
+    return '<section class="hero">' +
+      '<span class="hero-mark" aria-hidden="true">萬</span>' +
+      '<div class="hero-inner">' +
+        '<p class="overline">A Cabinet of Curiosities · ' + yearSpan + '</p>' +
+        '<h1>记录自我，<br><em>留存活过的痕迹。</em></h1>' +
+        '<p class="hero-desc">人总想留下痕迹，证明自己活过。信息时代里，被数字化的东西只会越来越多——数字不会风化，也不会被遗忘。人有两次死亡：第一次是肉体，第二次是被遗忘。把日记与思考搬来这里，只为让第二次死亡来得晚一些。</p>' +
+        '<p class="hero-desc">篇章按「周记 / 月记」逐篇统计：同一合集下的每条周记、月记各计一篇，一篇文章即一个日记单元。</p>' +
+        '<div class="stats">' +
+          '<div class="stat"><b>' + fmtNum(stats.years) + '</b><span>年份</span></div>' +
+          '<div class="stat"><b>' + fmtNum(stats.posts) + '</b><span>篇章</span></div>' +
+          '<div class="stat"><b>' + (stats.words / 10000).toFixed(1) + ' 万</b><span>字数</span></div>' +
+          '<div class="stat"><b>' + fmtNum(stats.images) + '</b><span>插图</span></div>' +
+          '<div class="stat"><b>' + fmtNum(stats.notes) + '</b><span>札记</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderHome() {
+    var years = realYears();
+    if (!years.length) {
+      view.innerHTML = '<div class="empty">还没有文章。</div>';
+      return;
+    }
+
+    var notes = notesDesc().slice(0, 6);
+    var recent = recentPosts(6);
+    var html = heroHTML(years);
+
+    if (notes.length) {
+      html += '<section class="section">' +
+        '<div class="section-head"><h2>最新札记</h2><a class="more" href="#/n">全部札记 →</a></div>' +
+        '<div class="notes-grid">' + notes.map(noteCardHTML).join('') + '</div>' +
+      '</section>';
+    }
+
+    if (recent.length) {
+      html += '<section class="section section-recent">' +
+        '<div class="section-head"><h2>最近篇章</h2><a class="more" href="#/y">进入编年 →</a></div>' +
+        '<div class="recent-list">' + recent.map(postCardHTML).join('') + '</div>' +
+      '</section>';
+    }
+
+    view.innerHTML = html;
+  }
+
+  function renderChronicle(yearKey) {
+    var years = realYears();
     if (!years.length) {
       view.innerHTML = '<div class="empty">还没有文章。</div>';
       return;
@@ -262,42 +325,10 @@
     if (!valid) yearKey = years[0].key;
     var yearInfo = years.find(function (y) { return y.key === yearKey; }) || years[0];
 
-    var all = contentEntries();
-    var list = all.filter(function (e) { return e.yk === yearKey; });
+    var list = contentEntries().filter(function (e) { return e.yk === yearKey; });
     list.sort(function (a, b) {
-      if (a.yk === 'misc') return a.t.localeCompare(b.t, 'zh');
-      return (b.s || 0) - (a.s || 0) || String(b.ds).localeCompare(String(a.ds));
+      return (b.s || 0) - (a.s || 0) || String(b.ds || '').localeCompare(String(a.ds || ''));
     });
-
-    var notes = notesDesc().slice(0, 6);
-
-    var stats = state.data.stats;
-    var yearSpan = yearRange(years);
-
-    var html = '' +
-      '<section class="hero">' +
-        '<span class="hero-mark" aria-hidden="true">萬</span>' +
-        '<div class="hero-inner">' +
-          '<p class="overline">A Cabinet of Curiosities · ' + yearSpan + '</p>' +
-          '<h1>记录自我，<br><em>留存活过的痕迹。</em></h1>' +
-          '<p class="hero-desc">人总想留下痕迹，证明自己活过。信息时代里，被数字化的东西只会越来越多——数字不会风化，也不会被遗忘。人有两次死亡：第一次是肉体，第二次是被遗忘。把日记与思考搬来这里，只为让第二次死亡来得晚一些。</p>' +
-          '<p class="hero-desc">篇章按「周记 / 月记」逐篇统计：同一合集下的每条周记、月记各计一篇，一篇文章即一个日记单元。</p>' +
-          '<div class="stats">' +
-            '<div class="stat"><b>' + fmtNum(stats.years) + '</b><span>年份</span></div>' +
-            '<div class="stat"><b>' + fmtNum(stats.posts) + '</b><span>篇章</span></div>' +
-            '<div class="stat"><b>' + (stats.words / 10000).toFixed(1) + ' 万</b><span>字数</span></div>' +
-            '<div class="stat"><b>' + fmtNum(stats.images) + '</b><span>插图</span></div>' +
-            '<div class="stat"><b>' + fmtNum(stats.notes) + '</b><span>札记</span></div>' +
-          '</div>' +
-        '</div>' +
-      '</section>';
-
-    if (notes.length) {
-      html += '<section class="section">' +
-        '<div class="section-head"><h2>札记</h2><a class="more" href="#/n">全部札记 →</a></div>' +
-        '<div class="notes-grid">' + notes.map(noteCardHTML).join('') + '</div>' +
-      '</section>';
-    }
 
     var yearNav = years.map(function (y) {
       return '<a class="year-item' + (y.key === yearKey ? ' active' : '') + '" href="#/y/' + encodeURIComponent(y.key) + '">' +
@@ -307,7 +338,7 @@
     var cards = list.map(postCardHTML).join('');
     if (!cards) cards = '<div class="empty">这个年份还没有篇章。</div>';
 
-    html += '<div class="layout">' +
+    var html = '<div class="layout chronicle-layout">' +
       '<aside class="aside">' +
         '<p class="aside-title">编年</p>' +
         '<nav class="year-list" aria-label="按年份浏览">' + yearNav + '</nav>' +
@@ -322,6 +353,7 @@
       '</section>' +
     '</div>';
 
+    setTitle(yearInfo.label + ' · 编年');
     view.innerHTML = html;
   }
 
