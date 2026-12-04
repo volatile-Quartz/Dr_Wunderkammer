@@ -466,7 +466,15 @@ kbd {
   color: var(--ink-faint);
 }
 
-/* ---------- home layout ---------- */
+/* ---------- home recent posts ---------- */
+
+.section-recent { padding-bottom: 96px; }
+
+.recent-list { border-top: 1px solid var(--line-strong); }
+
+/* ---------- chronicle layout ---------- */
+
+.chronicle-layout { padding-top: 48px; }
 
 .layout {
   max-width: var(--max);
