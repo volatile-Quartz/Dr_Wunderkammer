@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:11:51.412665+00:00",
+  "generated_at": "2026-12-07T08:23:22.114850+00:00",
   "entries": [
     {
       "path": "my-diary/Diary-2025/00_index.md",
@@ -1664,7 +1664,7 @@
       "word_count": 726,
       "image_count": 0,
       "file_size": 18816,
-      "sha256_short": "7f02f0724966e59c"
+      "sha256_short": "38cc9f839960d06f"
     },
     {
       "path": "my-diary/Diary-2026/01_第1周（2025.12.29-2026.01.04）元旦；四根说与元素精灵.md",
@@ -2102,10 +2102,10 @@
       "path": "my-diary/Diary-2026/49_第49周（2026.11.30-2026.12.06）.md",
       "title": "第49周（2026.11.30-2026.12.06）",
       "label": "my-diary/Diary-2026",
-      "word_count": 251,
+      "word_count": 622,
       "image_count": 0,
-      "file_size": 1385,
-      "sha256_short": "ce821f556a1310b5"
+      "file_size": 3503,
+      "sha256_short": "84dfdfe99bbad341"
     },
     {
       "path": "my-diary/Diary-2016/00_index.md",
