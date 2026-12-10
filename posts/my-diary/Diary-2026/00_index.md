@@ -1,6 +1,6 @@
 # 「Diary」2026
 
-> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 50 | 生成于 2026-12-09 08:41
+> 来源：[issue #28](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 评论数 50 | 生成于 2026-12-10 13:02
 
 | 标题 | 字数 | 图片 | 更新时间 |
 | :--: | :-: | :--: | :--: |
@@ -53,6 +53,6 @@
 | [第47周（2026.11.16-2026.11.22）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F47_%E7%AC%AC47%E5%91%A8%EF%BC%882026.11.16-2026.11.22%EF%BC%89.md) | 1650 | 0 | 2026-11-30 10:27 |
 | [第48周（2026.11.23-2026.11.29）超级海狸月](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F48_%E7%AC%AC48%E5%91%A8%EF%BC%882026.11.23-2026.11.29%EF%BC%89%E8%B6%85%E7%BA%A7%E6%B5%B7%E7%8B%B8%E6%9C%88.md) | 2647 | 0 | 2026-12-01 16:16 |
 | [第49周（2026.11.30-2026.12.06）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F49_%E7%AC%AC49%E5%91%A8%EF%BC%882026.11.30-2026.12.06%EF%BC%89.md) | 904 | 0 | 2026-12-08 16:24 |
-| [第50周（2026.12.07-2026.12.13）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F50_%E7%AC%AC50%E5%91%A8%EF%BC%882026.12.07-2026.12.13%EF%BC%89.md) | 149 | 0 | 2026-12-08 16:31 |
+| [第50周（2026.12.07-2026.12.13）](https://volatile-quartz.github.io/Dr_Wunderkammer/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Fvolatile-Quartz%2FDr_Wunderkammer%2Fmaster%2Fposts%2Fmy-diary%2FDiary-2026%2F50_%E7%AC%AC50%E5%91%A8%EF%BC%882026.12.07-2026.12.13%EF%BC%89.md) | 275 | 0 | 2026-12-10 11:09 |
 
 > 口径：字数=汉字/假名按字，英文按词，数字与公式各按 1 个单元；标点、Markdown 标记、HTML 标签、图片不计。图片=Markdown 图片数。重跑脚本即全量刷新。
