@@ -66,6 +66,17 @@ def strip_markdown(md):
     return text.strip()
 
 
+FENCE_MARK_RE = re.compile(r"^```.*$", re.M)
+FN_DEF_PREFIX_RE = re.compile(r"^\[\^[^\]]+\]:[ \t]*", re.M)
+
+
+def search_text(md):
+    """检索专用文本：在 strip_markdown 基础上保留代码块内容与脚注定义正文。"""
+    text = FENCE_MARK_RE.sub("", md)
+    text = FN_DEF_PREFIX_RE.sub("", text)
+    return strip_markdown(text)
+
+
 def first_heading(md):
     m = re.search(r"^\s{0,3}#\s+(.+)$", md, re.M)
     return m.group(1).strip() if m else ""
@@ -349,6 +360,7 @@ def build_entries():
             seq = parse_seq(name)
             year = guess_year(collection, title, date_start)
             plain = strip_markdown(md)
+            stext = search_text(md)
             word_count = count_content_units(md)
             image_count = meta.get("image_count") or 0
 
@@ -392,6 +404,7 @@ def build_entries():
                     "ex": plain[:180],
                     "idx": is_index,
                     "_text": plain,
+                    "_stext": stext,
                 }
             )
 
@@ -528,7 +541,7 @@ def main():
             "y": e["y"],
             "a": e["a"],
             "s": e["s"],
-            "x": e["_text"][:60000],
+            "x": e["_stext"][:60000],
         }
         for e in content
     ]
