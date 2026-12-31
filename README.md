@@ -7,7 +7,7 @@
 ## 文章列表
 | 序号 | 文章标题 | 更新时间 | 篇章统计 | 字数统计 | 插图统计 |
 |:------:|:------------------:|:------------------:|:------:|:------:|:------:|
-| 1 | [「Diary」2026](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 2026-12-27 19:40 | 53 | 113952 | 74 |
+| 1 | [「Diary」2026](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/28) | 2026-12-31 17:46 | 54 | 114168 | 74 |
 | 2 | [「Diary」2016](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/19) | 2026-12-25 23:48 | 58 | 11195 | 0 |
 | 3 | [「Diary」2019](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/21) | 2026-12-25 22:43 | 83 | 16860 | 433 |
 | 4 | [「Diary」2006-2007](https://github.com/volatile-Quartz/Dr_Wunderkammer/issues/16) | 2026-12-21 16:39 | 14 | 5236 | 0 |
@@ -25,9 +25,9 @@
 
 ## 博客统计
 - 年份合集：14 个
-- 周记/月记：299 篇
-- 新增篇章：0
-- 更新篇章：0
-- 总字数：232600
+- 周记/月记：300 篇
+- 新增篇章：1
+- 更新篇章：1
+- 总字数：232816
 - 总插图数：507
-- 最后更新：2026-12-30 05:12:56
+- 最后更新：2027-01-01 04:56:18

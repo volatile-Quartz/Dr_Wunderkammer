@@ -3,11 +3,11 @@
     "title": "「Diary」2026",
     "filename": "Diary-2026",
     "label": "my-diary",
-    "updated": "2026-12-27T11:40:04+00:00",
-    "word_count": 113952,
+    "updated": "2026-12-31T09:46:04+00:00",
+    "word_count": 114168,
     "image_count": 74,
     "split_dir": "posts/my-diary/Diary-2026",
-    "comment_count": 52,
+    "comment_count": 53,
     "comments": [
       {
         "title": "第1周（2025.12.29-2026.01.04）元旦；四根说与元素精灵",
@@ -268,6 +268,11 @@
         "title": "第52周（2026.12.21-2026.12.27）",
         "created_at": "2026-12-21T02:07:29+00:00",
         "updated_at": "2026-12-27T11:40:04+00:00"
+      },
+      {
+        "title": "2026-12-31 17:46",
+        "created_at": "2026-12-31T09:46:03+00:00",
+        "updated_at": "2026-12-31T09:46:03+00:00"
       }
     ]
   },
